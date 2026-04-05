@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Changeur de couleur</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body>
+    <div
+      id="container"
+      class="flex flex-col items-center justify-center h-screen gap-16"
+    >
+      <h1 class="font-bold text-4xl text-gray-800">Changeur de couleur</h1>
+
+      <div
+        id="color-box"
+        class="w-[200px] h-[200px] border-2 border-black bg-[#f0f0f0] rounded-xl shadow-lg transition-colors duration-300"
+      ></div>
+
+      <button
+        id="change-color-btn"
+        class="bg-gradient-to-tr from-red-400 to-blue-600 text-white font-bold px-8 py-3 rounded-lg hover:scale-105 active:scale-95 transition-all shadow-md"
+      >
+        Changer la couleur
+      </button>
+    </div>
+
+    <script>
+      const btn = document.getElementById("change-color-btn");
+      const box = document.getElementById("color-box");
+
+      btn.addEventListener("click", () => {
+        const r = Math.floor(Math.random() * 256);
+        const g = Math.floor(Math.random() * 256);
+        const b = Math.floor(Math.random() * 256);
+
+        box.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+      });
+    </script>
+  </body>
+</html>
